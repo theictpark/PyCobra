@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: pycobra
+Version: 0.1.0
+Summary: Laravel-inspired Python MVC, ORM, CLI, DI, CobraWire & CobraAuth framework
+Requires-Python: >=3.10

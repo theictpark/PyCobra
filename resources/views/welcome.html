@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }} — Python MVC Framework</title>
+    <style>
+        :root {
+            --bg: #0b0b0d;
+            --surface: #141418;
+            --border: rgba(212, 175, 55, 0.22);
+            --gold: #d4af37;
+            --gold-light: #f3d778;
+            --text: #f4f4f6;
+            --muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top, #1b1812 0%, var(--bg) 55%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+        }
+
+        .container {
+            max-width: 920px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo-wrap {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.45), rgba(212, 175, 55, 0.08));
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.18);
+        }
+
+        .logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(90deg, #ffffff, var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 560px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem 1.35rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .card h3 {
+            color: var(--gold-light);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        code {
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.15rem 0.4rem;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="logo-wrap">
+            <img src="/static/cobra.png" alt="{{ app_name }} Logo">
+        </div>
+        <span class="badge">PyCobra Ecosystem</span>
+        <h1>Welcome to {{ app_name }}</h1>
+        <p class="tagline">{{ tagline }}</p>
+
+        <section class="grid">
+            <div class="card">
+                <h3>MVC &amp; Routing</h3>
+                <p>Laravel-style routes, controllers, middleware pipeline, static assets, and <code>view()</code> engine.</p>
+            </div>
+            <div class="card">
+                <h3>Cobra CLI</h3>
+                <p>Run <code>python cobra.py serve</code> or <code>python cobra.py dev</code> with instant auto-reload.</p>
+            </div>
+            <div class="card">
+                <h3>CobraEntity (EF Core)</h3>
+                <p><code>DbContext</code> &amp; <code>DbSet</code> powered by <code>py-linq</code>, UUID keys, <code>Field</code> validation, and <code>include()</code> relations.</p>
+            </div>
+            <div class="card">
+                <h3>SQLite &amp; MySQL</h3>
+                <p>Switchable database drivers via <code>config/database.py</code> and <code>bootstrap/app.py</code>.</p>
+            </div>
+        </section>
+
+        <footer>
+            Edit <code>resources/views/welcome.html</code> to customize this page.
+        </footer>
+    </main>
+</body>
+
+</html>
