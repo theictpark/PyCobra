@@ -5,167 +5,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ app_name }} — Python MVC Framework</title>
-    <style>
-        :root {
-            --bg: #0b0b0d;
-            --surface: #141418;
-            --border: rgba(212, 175, 55, 0.22);
-            --gold: #d4af37;
-            --gold-light: #f3d778;
-            --text: #f4f4f6;
-            --muted: #9ca3af;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: radial-gradient(circle at top, #1b1812 0%, var(--bg) 55%);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 1.25rem;
-        }
-
-        .container {
-            max-width: 920px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .logo-wrap {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 1.5rem;
-            border-radius: 50%;
-            padding: 6px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.45), rgba(212, 175, 55, 0.08));
-            box-shadow: 0 0 40px rgba(212, 175, 55, 0.18);
-        }
-
-        .logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            display: block;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.35rem 0.85rem;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            background: rgba(212, 175, 55, 0.08);
-            margin-bottom: 1rem;
-        }
-
-        h1 {
-            font-size: clamp(2.2rem, 5vw, 3.4rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
-            background: linear-gradient(90deg, #ffffff, var(--gold-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .tagline {
-            font-size: 1.1rem;
-            color: var(--muted);
-            max-width: 560px;
-            margin: 0 auto 2.5rem;
-            line-height: 1.6;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1rem;
-            text-align: left;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.25rem 1.35rem;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            border-color: var(--gold);
-        }
-
-        .card h3 {
-            color: var(--gold-light);
-            font-size: 1rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        footer {
-            margin-top: 2.5rem;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        code {
-            color: var(--gold-light);
-            background: rgba(212, 175, 55, 0.1);
-            padding: 0.15rem 0.4rem;
-            border-radius: 5px;
-        }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 </head>
 
-<body>
-    <main class="container">
-        <div class="logo-wrap">
-            <img src="/static/cobra.png" alt="{{ app_name }} Logo">
+<body
+    class="min-h-screen bg-zinc-950 bg-[radial-gradient(circle_at_top,_#1b1812_0%,_#09090b_55%)] text-zinc-100 flex items-center justify-center px-5 py-10">
+    <main class="w-full max-w-4xl text-center">
+        <div
+            class="mx-auto mb-6 h-40 w-40 rounded-full bg-gradient-to-br from-amber-400/50 to-amber-500/10 p-1.5 shadow-[0_0_40px_rgba(212,175,55,0.2)]">
+            <img src="/static/cobra.png" alt="{{ app_name }} Logo" class="h-full w-full rounded-full object-cover">
         </div>
-        <span class="badge">PyCobra Ecosystem</span>
-        <h1>Welcome to {{ app_name }}</h1>
-        <p class="tagline">{{ tagline }}</p>
+        <span
+            class="mb-4 inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-medium uppercase tracking-widest text-amber-300">
+            PyCobra Ecosystem
+        </span>
+        <h1
+            class="mb-3 bg-gradient-to-r from-white to-amber-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
+            Welcome to {{ app_name }}
+        </h1>
+        <p class="mx-auto mb-10 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            {{ tagline }}
+        </p>
 
-        <section class="grid">
-            <div class="card">
-                <h3>MVC &amp; Routing</h3>
-                <p>Laravel-style routes, controllers, middleware pipeline, static assets, and <code>view()</code> engine.</p>
+        <section class="grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+            <div
+                class="rounded-2xl border border-amber-500/20 bg-zinc-900/90 p-5 transition hover:-translate-y-1 hover:border-amber-400/60">
+                <h3 class="mb-1.5 text-base font-semibold text-amber-300">MVC &amp; Routing</h3>
+                <p class="text-sm leading-relaxed text-zinc-400">
+                    Expressive routes, controllers, middleware pipeline, static assets, and <code
+                        class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">view()</code> engine.
+                </p>
             </div>
-            <div class="card">
-                <h3>Cobra CLI</h3>
-                <p>Run <code>python cobra.py serve</code> or <code>python cobra.py dev</code> with instant auto-reload.</p>
+            <div
+                class="rounded-2xl border border-amber-500/20 bg-zinc-900/90 p-5 transition hover:-translate-y-1 hover:border-amber-400/60">
+                <h3 class="mb-1.5 text-base font-semibold text-amber-300">Cobra CLI</h3>
+                <p class="text-sm leading-relaxed text-zinc-400">
+                    Run <code class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">python cobra.py serve</code>
+                    or <code class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">dev</code> with instant
+                    auto-reload.
+                </p>
             </div>
-            <div class="card">
-                <h3>CobraEntity (EF Core)</h3>
-                <p><code>DbContext</code> &amp; <code>DbSet</code> powered by <code>py-linq</code>, UUID keys, <code>Field</code> validation, and <code>include()</code> relations.</p>
+            <div
+                class="rounded-2xl border border-amber-500/20 bg-zinc-900/90 p-5 transition hover:-translate-y-1 hover:border-amber-400/60">
+                <h3 class="mb-1.5 text-base font-semibold text-amber-300">CobraEntity (EF Core)</h3>
+                <p class="text-sm leading-relaxed text-zinc-400">
+                    <code class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">DbContext</code> &amp; <code
+                        class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">DbSet</code> powered by <code
+                        class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">py-linq</code>, UUID keys, and
+                    <code class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">include()</code>.
+                </p>
             </div>
-            <div class="card">
-                <h3>SQLite &amp; MySQL</h3>
-                <p>Switchable database drivers via <code>config/database.py</code> and <code>bootstrap/app.py</code>.</p>
+            <div
+                class="rounded-2xl border border-amber-500/20 bg-zinc-900/90 p-5 transition hover:-translate-y-1 hover:border-amber-400/60">
+                <h3 class="mb-1.5 text-base font-semibold text-amber-300">SQLite &amp; MySQL</h3>
+                <p class="text-sm leading-relaxed text-zinc-400">
+                    Switchable database drivers via <code
+                        class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">config/database.py</code> and <code
+                        class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">bootstrap/app.py</code>.
+                </p>
             </div>
         </section>
 
-        <footer>
-            Edit <code>resources/views/welcome.html</code> to customize this page.
+        <footer class="mt-10 text-sm text-zinc-500">
+            Edit <code class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">resources/views/welcome.html</code>
+            to customize this page.
         </footer>
     </main>
 </body>

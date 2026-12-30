@@ -26,6 +26,13 @@ class ViewEngine:
         return self.render_string(source, data or {})
 
     def render_string(self, source: str, data: dict[str, Any]) -> str:
+        # Handle @include('template.name') directives
+        def replace_include(match: re.Match[str]) -> str:
+            sub_template = match.group(1).strip()
+            return self.render(sub_template, data)
+
+        rendered = re.sub(r"@include\(\s*['\"](.+?)['\"]\s*\)", replace_include, source)
+
         # Handle raw output: {!! expr !!}
         def replace_raw(match: re.Match[str]) -> str:
             expr = match.group(1).strip()
@@ -38,7 +45,7 @@ class ViewEngine:
             val = self._eval_expr(expr, data)
             return "" if val is None else html.escape(str(val))
 
-        rendered = re.sub(r"\{!!\s*(.+?)\s*!!\}", replace_raw, source)
+        rendered = re.sub(r"\{!!\s*(.+?)\s*!!\}", replace_raw, rendered)
         rendered = re.sub(r"\{\{\s*(.+?)\s*\}\}", replace_escaped, rendered)
         return rendered
 
