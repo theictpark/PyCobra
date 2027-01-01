@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 import sqlite3
+from datetime import date, datetime, time
+from decimal import Decimal
 from pathlib import Path
-from typing import Any, TypeVar, get_args, get_origin, get_type_hints
+from typing import Any, TypeVar, Union, get_args, get_origin, get_type_hints
+from uuid import UUID
 
 from pycobra.entity.db_set import DbSet
 from pycobra.entity.entity import Entity
@@ -14,7 +17,27 @@ _SQL_TYPE_MAP: dict[Any, str] = {
     str: "TEXT",
     float: "REAL",
     bool: "INTEGER",
+    bytes: "BLOB",
+    datetime: "TEXT",
+    date: "TEXT",
+    time: "TEXT",
+    Decimal: "REAL",
+    UUID: "TEXT",
+    dict: "TEXT",
+    list: "TEXT",
 }
+
+
+def _resolve_sql_type(py_type: Any) -> str:
+    origin = get_origin(py_type)
+    if origin is Union or str(origin) == "types.UnionType":
+        non_none = [a for a in get_args(py_type) if a is not type(None)]
+        if non_none:
+            py_type = non_none[0]
+            origin = get_origin(py_type)
+    if origin in (dict, list):
+        return _SQL_TYPE_MAP[origin]
+    return _SQL_TYPE_MAP.get(py_type, "TEXT")
 
 
 class DbContext:
@@ -77,8 +100,10 @@ class DbContext:
             for col, py_type in entity_type.get_columns().items():
                 if col == "id":
                     continue
-                sql_type = _SQL_TYPE_MAP.get(py_type, "TEXT")
-                cols_sql.append(f"{col} {sql_type}")
+                sql_type = _resolve_sql_type(py_type)
+                raw_attr = getattr(entity_type, col, None)
+                unique_sql = " UNIQUE" if getattr(raw_attr, "unique", False) else ""
+                cols_sql.append(f"{col} {sql_type}{unique_sql}")
             cursor.execute(f"CREATE TABLE IF NOT EXISTS {table} ({', '.join(cols_sql)})")
         self.connection.commit()
 

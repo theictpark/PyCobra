@@ -23,6 +23,7 @@ class Field:
         max_length: int | None = None,
         min_value: int | float | None = None,
         max_value: int | float | None = None,
+        unique: bool = False,
     ) -> None:
         self.default = default
         self.required = required
@@ -30,6 +31,7 @@ class Field:
         self.max_length = max_length
         self.min_value = min_value
         self.max_value = max_value
+        self.unique = unique
         self.name: str = ""
 
     def __set_name__(self, owner: type[Any], name: str) -> None:
