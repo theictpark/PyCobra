@@ -59,6 +59,7 @@
         swapBody(html) {
             const doc = new DOMParser().parseFromString(html, "text/html");
             document.title = doc.title;
+            document.body.className = doc.body.className;
             document.body.innerHTML = doc.body.innerHTML;
             Quasar.bindAll(document);
         },
