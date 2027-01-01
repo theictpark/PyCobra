@@ -6,14 +6,17 @@ import time
 from pathlib import Path
 from wsgiref.simple_server import make_server
 
-from bootstrap.app import kernel
-
 WATCH_EXTENSIONS = {".py", ".html", ".css", ".js"}
 IGNORE_DIRS = {"__pycache__", ".git", ".venv", "venv", "node_modules"}
 
 
 def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
     """Start the PyCobra WSGI development server."""
+    cwd = str(Path.cwd())
+    if cwd not in sys.path:
+        sys.path.insert(0, cwd)
+    from bootstrap.app import kernel
+
     with make_server(host, port, kernel) as httpd:
         print(f"PyCobra server running at http://{host}:{port}")
         print("Press Ctrl+C to stop.")

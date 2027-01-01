@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import sys
 import uuid
+from datetime import datetime, timezone
 from typing import Any, get_type_hints
 
 from pycobra.entity.relations import ForeignKey, HasMany, ManyToMany
@@ -18,6 +20,10 @@ class Entity:
         for col in hints:
             if col == "id":
                 setattr(self, "id", kwargs.get("id") or str(uuid.uuid4()))
+                continue
+            if col in ("created_at", "updated_at"):
+                now = datetime.now(timezone.utc).isoformat()
+                setattr(self, col, kwargs.get(col) or now)
                 continue
             raw_attr = getattr(type(self), col, None)
             default = raw_attr.default if isinstance(raw_attr, Field) else raw_attr
@@ -72,3 +78,14 @@ class Entity:
     def __repr__(self) -> str:
         attrs = ", ".join(f"{k}={v!r}" for k, v in self.to_dict().items())
         return f"{type(self).__name__}({attrs})"
+
+
+def timestamps() -> None:
+    """Add created_at and updated_at timestamp columns to an Entity class."""
+    frame = sys._getframe(1)
+    ns = frame.f_locals
+    annotations = ns.setdefault("__annotations__", {})
+    annotations["created_at"] = "str | None"
+    annotations["updated_at"] = "str | None"
+    ns["created_at"] = Field(required=False, max_length=64)
+    ns["updated_at"] = Field(required=False, max_length=64)

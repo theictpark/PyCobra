@@ -16,7 +16,7 @@ DATABASE: dict[str, Any] = {
             "port": int(os.getenv("DB_PORT", "3306")),
             "database": os.getenv("DB_DATABASE", "pycobra"),
             "username": os.getenv("DB_USERNAME", "root"),
-            "password": os.getenv("DB_PASSWORD", ""),
+            "password": os.getenv("DB_PASSWORD", "root"),
         },
     },
 }

@@ -9,7 +9,6 @@ try:
     from app.models import AppDbContext
 
     db: CobraEntity | None = AppDbContext(get_connection_config())
-    db.ensure_created()
 except ImportError:
     db = None
 
