@@ -9,7 +9,9 @@
 </head>
 
 <body
-    class="min-h-screen bg-zinc-950 bg-[radial-gradient(circle_at_top,_#1b1812_0%,_#09090b_55%)] text-zinc-100 flex items-center justify-center px-5 py-10">
+    class="min-h-screen bg-zinc-950 bg-[radial-gradient(circle_at_top,_#1b1812_0%,_#09090b_55%)] text-zinc-100 flex flex-col">
+    @include('layout.header')
+    <div class="flex-1 flex items-center justify-center px-5 py-10">
     <main class="w-full max-w-4xl text-center">
         <div
             class="mx-auto mb-6 h-40 w-40 rounded-full bg-gradient-to-br from-amber-400/50 to-amber-500/10 p-1.5 shadow-[0_0_40px_rgba(212,175,55,0.2)]">
@@ -71,6 +73,7 @@
             to customize this page.
         </footer>
     </main>
+    </div>
 </body>
 
 </html>

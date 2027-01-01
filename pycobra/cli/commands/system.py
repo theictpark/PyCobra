@@ -184,6 +184,7 @@ def cmd_migrate_fresh(model_name: str | None = None) -> int:
 
     from pycobra.entity.db_set import DbSet
     sets = {k: v for k, v in vars(db).items() if isinstance(v, DbSet)}
+    cur = db.connection.cursor()
     if model_name:
         target = model_name.strip().lower()
         matched = [
@@ -195,15 +196,20 @@ def cmd_migrate_fresh(model_name: str | None = None) -> int:
             return 1
         for ds in matched:
             table = ds.entity_type.table_name()
-            db.execute_raw(f"DROP TABLE IF EXISTS {table}")
+            cur.execute(f"DROP TABLE IF EXISTS {table}")
             print(f"[cobra] Dropped table: {table}")
+        db.connection.commit()
+        cur.close()
         db.ensure_created()
         print(f"[cobra] Recreated table for model '{model_name}'.")
         return 0
 
     for ds in sets.values():
         table = ds.entity_type.table_name()
-        db.execute_raw(f"DROP TABLE IF EXISTS {table}")
+        cur.execute(f"DROP TABLE IF EXISTS {table}")
+    cur.execute("DROP TABLE IF EXISTS migrations")
+    db.connection.commit()
+    cur.close()
     db.ensure_created()
     print("[cobra] All database tables dropped and recreated.")
     return 0
