@@ -29,6 +29,23 @@ class QuasarEngine:
         return self.render_string(source, data or {})
 
     def render_string(self, source: str, data: dict[str, Any]) -> str:
+        # Handle template mastering: @extends('layout.master') + @section('name') ... @endsection
+        extends_match = re.match(r"^\s*@extends\(\s*['\"](.+?)['\"]\s*\)", source)
+        if extends_match:
+            layout_name = extends_match.group(1).strip()
+            sections: dict[str, str] = {}
+            for sec_match in re.finditer(r"@section\(\s*['\"](.+?)['\"]\s*\)(.*?)@endsection", source, flags=re.DOTALL):
+                sections[sec_match.group(1).strip()] = sec_match.group(2)
+            layout_path = self.resolve_path(layout_name)
+            if not layout_path.exists():
+                raise FileNotFoundError(f"Layout [{layout_name}] not found at {layout_path}")
+            layout_source = layout_path.read_text(encoding="utf-8")
+            source = re.sub(
+                r"@yield\(\s*['\"](.+?)['\"]\s*\)",
+                lambda m: sections.get(m.group(1).strip(), ""),
+                layout_source,
+            )
+
         # Execute Blazor/Razor-style @code { ... } or Blade-style @python ... @endpython blocks
         local_data = dict(data)
 

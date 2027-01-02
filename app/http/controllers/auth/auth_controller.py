@@ -90,3 +90,25 @@ class AuthController(Controller):
     # POST: /logout
     def logout(self, request: Request) -> Response:
         return clear_auth_cookie(self.redirect("/login"))
+
+    # GET/POST: /verify-email
+    def verify_email(self, request: Request) -> Response:
+        user_id = get_auth_user_id(request)
+        if not user_id:
+            return self.redirect("/login")
+        status = "A new verification link has been sent to your email address." if request.method == "POST" else ""
+        return self.view("auth.verify_email", {"status": status})
+
+    # GET/POST: /confirm-password
+    def confirm_password(self, request: Request) -> Response:
+        user_id = get_auth_user_id(request)
+        if not user_id or not self.db:
+            return self.redirect("/login")
+        if request.method == "GET":
+            return self.view("auth.confirm_password", {"error": ""})
+
+        password = str(request.form().get("password", ""))
+        user = self.db.users.where(lambda u: u.id == user_id).first_or_default()
+        if user is None or not verify_password(password, user.password):
+            return self.view("auth.confirm_password", {"error": "The provided password is incorrect."})
+        return self.redirect("/dashboard")

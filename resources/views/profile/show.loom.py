@@ -9,20 +9,7 @@
 </head>
 
 <body class="min-h-screen bg-zinc-950 text-zinc-100">
-    <nav class="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur px-6 py-4">
-        <div class="max-w-5xl mx-auto flex items-center justify-between">
-            <a href="/dashboard" data-q-link class="font-bold text-amber-300 tracking-wide">PyCobra Zephyr</a>
-            <div class="flex items-center gap-4 text-sm">
-                <a href="/dashboard" data-q-link class="text-zinc-300 hover:text-white transition">Dashboard</a>
-                <form method="POST" action="/logout" data-q-form>
-                    <button type="submit"
-                        class="rounded-lg border border-zinc-700 px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 transition">
-                        Log out
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
+    @include('components.auth_nav')
 
     <main class="max-w-4xl mx-auto px-6 py-8 space-y-6">
         <!-- Profile Header Card -->
@@ -52,17 +39,7 @@
         </section>
 
         <form method="POST" action="/profile" data-q-form class="space-y-6">
-            @if (error)
-            <div class="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-                {{ error }}
-            </div>
-            @endif
-
-            @if (success)
-            <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
-                {{ success }}
-            </div>
-            @endif
+            @include('components.alerts')
 
             <!-- Public Profile -->
             <section class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4">
