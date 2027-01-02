@@ -35,6 +35,12 @@
                     class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
             </div>
 
+            <div class="flex items-center justify-end">
+                <a href="/forgot-password" data-q-link class="text-xs text-zinc-400 hover:text-amber-300">
+                    Forgot your password?
+                </a>
+            </div>
+
             <button type="submit"
                 class="w-full rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition">
                 Log in

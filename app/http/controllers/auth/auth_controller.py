@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.models.user import User
+from app.models.users import User
 from pycobra.auth.zephyr import (
     clear_auth_cookie,
     get_auth_user_id,

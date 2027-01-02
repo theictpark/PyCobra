@@ -13,6 +13,7 @@
         <div class="max-w-5xl mx-auto flex items-center justify-between">
             <span class="font-bold text-amber-300 tracking-wide">PyCobra Zephyr</span>
             <div class="flex items-center gap-4 text-sm">
+                <a href="/profile" data-q-link class="text-zinc-300 hover:text-white">Profile</a>
                 <span class="text-zinc-300">{{ user.name }}</span>
                 <form method="POST" action="/logout" data-q-form>
                     <button type="submit"
